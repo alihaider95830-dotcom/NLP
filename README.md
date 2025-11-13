@@ -1,6 +1,6 @@
-# NLP Program
+# NLP Text Analysis - Flask Web Application
 
-A comprehensive Natural Language Processing toolkit built with Python that provides various text analysis capabilities.
+A comprehensive Natural Language Processing toolkit built with Python and Flask. This application provides both a modern web interface and a command-line tool for powerful text analysis capabilities.
 
 ## Features
 
@@ -14,18 +14,37 @@ A comprehensive Natural Language Processing toolkit built with Python that provi
 ## Requirements
 
 - Python 3.7 or higher
-- No external dependencies required (uses only Python standard library)
+- Flask 3.0+ (for web application)
 
 ## Installation
 
 1. Clone or download this repository
-2. Ensure Python 3.7+ is installed
+2. Install the required dependencies:
 
 ```bash
-python --version
+pip install -r requirements.txt
 ```
 
 ## Usage
+
+### Web Application (Recommended)
+
+1. Start the Flask development server:
+
+```bash
+python app.py
+```
+
+2. Open your browser and navigate to `http://localhost:5000`
+3. Enter your text in the form and click "Analyze Text"
+4. View comprehensive analysis results including statistics, sentiment, keywords, and more
+
+The web interface provides:
+- Beautiful, responsive design
+- Visual representation of word frequencies
+- Easy-to-read sentiment badges
+- Entity highlighting
+- API endpoint for programmatic access
 
 ### Command Line with Custom Text
 
@@ -52,6 +71,27 @@ The program will:
 python nlp_program.py "Natural Language Processing is amazing! It helps computers understand human language."
 ```
 
+### REST API Endpoint
+
+The Flask application also provides a JSON API endpoint for programmatic access:
+
+```bash
+curl -X POST http://localhost:5000/api/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Your text to analyze here"}'
+```
+
+**Response format:**
+```json
+{
+  "statistics": { ... },
+  "sentiment": { ... },
+  "keywords": [ ... ],
+  "entities": { ... },
+  "word_frequency": [ ... ]
+}
+```
+
 ### Output
 
 The program provides:
@@ -60,6 +100,22 @@ The program provides:
 - 🔑 Keywords (most important words)
 - 🏷️ Entities (proper nouns, emails, URLs)
 - 📈 Word Frequency (most common words)
+
+## Project Structure
+
+```
+NLP/
+├── app.py                  # Flask web application
+├── nlp_program.py          # Core NLP processor class & CLI tool
+├── requirements.txt        # Python dependencies
+├── README.md              # This file
+├── templates/             # HTML templates
+│   ├── base.html         # Base layout
+│   ├── index.html        # Home page with input form
+│   └── results.html      # Analysis results page
+└── static/               # Static files
+    └── style.css         # CSS styling
+```
 
 ## Code Example
 
@@ -148,6 +204,20 @@ The program is designed to be easily extended. You can:
 - Improve entity recognition with regex patterns
 - Add custom stop words
 - Implement additional analysis features
+
+## Production Deployment
+
+For production deployment, consider:
+
+1. Set `debug=False` in `app.py`
+2. Use a production WSGI server like Gunicorn:
+   ```bash
+   pip install gunicorn
+   gunicorn -w 4 -b 0.0.0.0:5000 app:app
+   ```
+3. Use Nginx as a reverse proxy
+4. Set proper security headers
+5. Use environment variables for configuration
 
 ## License
 

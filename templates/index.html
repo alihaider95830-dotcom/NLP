@@ -1,0 +1,80 @@
+{% extends "base.html" %}
+
+{% block title %}NLP Text Analysis - Home{% endblock %}
+
+{% block content %}
+<div class="hero">
+    <h2>Analyze Your Text with NLP</h2>
+    <p>Get comprehensive insights including sentiment analysis, keyword extraction, entity recognition, and more!</p>
+</div>
+
+{% if error %}
+<div class="alert alert-error">
+    {{ error }}
+</div>
+{% endif %}
+
+<div class="card">
+    <h3>Enter Text for Analysis</h3>
+    <form action="{{ url_for('analyze') }}" method="POST">
+        <div class="form-group">
+            <label for="text">Your Text:</label>
+            <textarea
+                id="text"
+                name="text"
+                rows="10"
+                placeholder="Enter your text here... (e.g., reviews, articles, social media posts, etc.)"
+                required
+            ></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary">Analyze Text</button>
+    </form>
+</div>
+
+<div class="features">
+    <h3>Features</h3>
+    <div class="feature-grid">
+        <div class="feature-item">
+            <div class="feature-icon">📊</div>
+            <h4>Text Statistics</h4>
+            <p>Get detailed statistics about your text including word count, character count, and more</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">😊</div>
+            <h4>Sentiment Analysis</h4>
+            <p>Understand the emotional tone of your text with sentiment scoring</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🔑</div>
+            <h4>Keyword Extraction</h4>
+            <p>Identify the most important keywords and topics in your text</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🏷️</div>
+            <h4>Entity Recognition</h4>
+            <p>Extract proper nouns, emails, and URLs from your text</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">📈</div>
+            <h4>Word Frequency</h4>
+            <p>See the most commonly used words in your text</p>
+        </div>
+        <div class="feature-item">
+            <div class="feature-icon">🔍</div>
+            <h4>Text Preprocessing</h4>
+            <p>Advanced tokenization and stop word removal</p>
+        </div>
+    </div>
+</div>
+
+<div class="api-info">
+    <h3>API Endpoint</h3>
+    <p>You can also use our JSON API for programmatic access:</p>
+    <pre><code>POST /api/analyze
+Content-Type: application/json
+
+{
+  "text": "Your text here"
+}</code></pre>
+</div>
+{% endblock %}

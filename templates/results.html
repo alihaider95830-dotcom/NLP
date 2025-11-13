@@ -1,0 +1,141 @@
+{% extends "base.html" %}
+
+{% block title %}Analysis Results{% endblock %}
+
+{% block content %}
+<div class="results-header">
+    <h2>Analysis Results</h2>
+    <a href="{{ url_for('index') }}" class="btn btn-secondary">Analyze New Text</a>
+</div>
+
+<div class="card">
+    <h3>Original Text</h3>
+    <div class="text-display">
+        {{ results.text }}
+    </div>
+</div>
+
+<div class="results-grid">
+    <!-- Text Statistics -->
+    <div class="card">
+        <h3>📊 Text Statistics</h3>
+        <div class="stats-list">
+            <div class="stat-item">
+                <span class="stat-label">Character Count:</span>
+                <span class="stat-value">{{ results.statistics.character_count }}</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Word Count:</span>
+                <span class="stat-value">{{ results.statistics.word_count }}</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Sentence Count:</span>
+                <span class="stat-value">{{ results.statistics.sentence_count }}</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Unique Words:</span>
+                <span class="stat-value">{{ results.statistics.unique_words }}</span>
+            </div>
+            <div class="stat-item">
+                <span class="stat-label">Avg Word Length:</span>
+                <span class="stat-value">{{ results.statistics.avg_word_length }}</span>
+            </div>
+        </div>
+    </div>
+
+    <!-- Sentiment Analysis -->
+    <div class="card">
+        <h3>😊 Sentiment Analysis</h3>
+        <div class="sentiment-display">
+            <div class="sentiment-badge sentiment-{{ results.sentiment.sentiment }}">
+                {{ results.sentiment.sentiment|upper }}
+            </div>
+            <div class="stats-list">
+                <div class="stat-item">
+                    <span class="stat-label">Sentiment Score:</span>
+                    <span class="stat-value">{{ results.sentiment.score }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Positive Words:</span>
+                    <span class="stat-value">{{ results.sentiment.positive_words }}</span>
+                </div>
+                <div class="stat-item">
+                    <span class="stat-label">Negative Words:</span>
+                    <span class="stat-value">{{ results.sentiment.negative_words }}</span>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Keywords -->
+    <div class="card">
+        <h3>🔑 Keywords</h3>
+        <div class="keyword-list">
+            {% for keyword in results.keywords %}
+            <span class="keyword-tag">{{ keyword }}</span>
+            {% endfor %}
+        </div>
+    </div>
+
+    <!-- Entities -->
+    <div class="card">
+        <h3>🏷️ Entities</h3>
+        {% if results.entities.proper_nouns %}
+        <div class="entity-section">
+            <h4>Proper Nouns:</h4>
+            <div class="entity-list">
+                {% for noun in results.entities.proper_nouns[:20] %}
+                <span class="entity-tag">{{ noun }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if results.entities.emails %}
+        <div class="entity-section">
+            <h4>Emails:</h4>
+            <div class="entity-list">
+                {% for email in results.entities.emails %}
+                <span class="entity-tag entity-email">{{ email }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if results.entities.urls %}
+        <div class="entity-section">
+            <h4>URLs:</h4>
+            <div class="entity-list">
+                {% for url in results.entities.urls %}
+                <span class="entity-tag entity-url">{{ url }}</span>
+                {% endfor %}
+            </div>
+        </div>
+        {% endif %}
+
+        {% if not results.entities.proper_nouns and not results.entities.emails and not results.entities.urls %}
+        <p class="no-data">No entities found in the text</p>
+        {% endif %}
+    </div>
+
+    <!-- Word Frequency -->
+    <div class="card full-width">
+        <h3>📈 Top Words (excluding stop words)</h3>
+        <div class="word-freq-list">
+            {% for word, count in results.word_frequency %}
+            <div class="word-freq-item">
+                <span class="word">{{ word }}</span>
+                <div class="freq-bar-container">
+                    <div class="freq-bar" style="width: {{ (count / results.word_frequency[0][1] * 100)|int }}%"></div>
+                </div>
+                <span class="count">{{ count }}</span>
+            </div>
+            {% endfor %}
+        </div>
+    </div>
+</div>
+
+<div class="actions">
+    <a href="{{ url_for('index') }}" class="btn btn-primary">Analyze Another Text</a>
+</div>
+{% endblock %}
