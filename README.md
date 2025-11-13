@@ -1,158 +1,374 @@
-# NLP Program
+# NLP Text Analyzer
 
-A comprehensive Natural Language Processing toolkit built with Python that provides various text analysis capabilities.
+A modern, full-featured Natural Language Processing web application built with Flask. Analyze text for sentiment, extract keywords, identify entities, and get comprehensive text statistics through a beautiful web interface or RESTful API.
 
 ## Features
 
-- **Text Preprocessing**: Tokenization, cleaning, and stop word removal
-- **Sentiment Analysis**: Lexicon-based sentiment detection (positive, negative, neutral)
-- **Entity Extraction**: Identifies proper nouns, emails, and URLs
-- **Text Statistics**: Character count, word count, sentence count, and more
-- **Keyword Extraction**: Identifies the most important words in the text
-- **Word Frequency Analysis**: Shows the most common words
+### Web Application
+- **Modern UI**: Responsive, beautiful interface with smooth animations
+- **Real-time Analysis**: Instant text analysis with visual results
+- **Interactive Dashboard**: Multiple analysis views with charts and visualizations
+- **Example Texts**: Quick-start examples for different use cases
 
-## Requirements
+### NLP Capabilities
+- **Text Statistics**: Word count, character count, sentence analysis, lexical diversity, and more
+- **Sentiment Analysis**: Determine if text is positive, negative, or neutral with confidence scores
+- **Keyword Extraction**: Automatically identify the most important words with TF scoring
+- **Entity Recognition**: Extract emails, URLs, hashtags, mentions, and proper nouns
+- **Word Frequency Analysis**: Visualize the most common words with interactive charts
+- **RESTful API**: Use the analysis engine in your own applications
 
-- Python 3.7 or higher
-- No external dependencies required (uses only Python standard library)
+## Live Demo
 
-## Installation
+Deploy to Vercel and access your application at your Vercel URL!
 
-1. Clone or download this repository
-2. Ensure Python 3.7+ is installed
+## Quick Start
 
+### Local Development
+
+1. Clone the repository:
 ```bash
-python --version
+git clone <your-repo-url>
+cd NLP
 ```
 
-## Usage
-
-### Command Line with Custom Text
-
+2. Install dependencies:
 ```bash
-python nlp_program.py "Your text to analyze goes here"
+pip install -r requirements.txt
 ```
 
-### Interactive Mode
+3. Run the web application:
+```bash
+python app.py
+```
 
-Simply run the program without arguments:
+4. Open your browser and navigate to `http://localhost:5000`
+
+### Run with Flask Development Server
 
 ```bash
+export FLASK_ENV=development
+flask run
+```
+
+### Use the CLI Tool
+
+You can also use the standalone CLI tool:
+
+```bash
+# Interactive mode
 python nlp_program.py
+
+# Analyze specific text
+python nlp_program.py "Your text to analyze here"
 ```
 
-The program will:
-1. Show a demo analysis with sample text
-2. Enter interactive mode where you can input text to analyze
-3. Type 'quit' or 'q' to exit
+## Deploy to Vercel
 
-### Example
+### Option 1: Deploy via Vercel CLI
 
+1. Install Vercel CLI:
 ```bash
-python nlp_program.py "Natural Language Processing is amazing! It helps computers understand human language."
+npm install -g vercel
 ```
 
-### Output
+2. Login to Vercel:
+```bash
+vercel login
+```
 
-The program provides:
-- 📊 Text Statistics (word count, character count, etc.)
-- 😊 Sentiment Analysis (positive/negative/neutral with score)
-- 🔑 Keywords (most important words)
-- 🏷️ Entities (proper nouns, emails, URLs)
-- 📈 Word Frequency (most common words)
+3. Deploy:
+```bash
+vercel
+```
 
-## Code Example
+4. Follow the prompts and your app will be deployed!
 
+### Option 2: Deploy via Vercel Dashboard
+
+1. Push your code to GitHub
+2. Go to [vercel.com](https://vercel.com)
+3. Click "New Project"
+4. Import your GitHub repository
+5. Vercel will automatically detect the configuration
+6. Click "Deploy"
+
+Your app will be live in seconds!
+
+### Vercel Configuration
+
+The project includes a `vercel.json` file that automatically configures:
+- Python runtime
+- Flask application routing
+- Production environment variables
+
+No additional configuration needed!
+
+## API Documentation
+
+### Analyze Text
+
+**Endpoint**: `POST /api/analyze`
+
+**Request Body**:
+```json
+{
+  "text": "Your text to analyze here"
+}
+```
+
+**Response**:
+```json
+{
+  "statistics": {
+    "character_count": 100,
+    "word_count": 20,
+    "sentence_count": 2,
+    "paragraph_count": 1,
+    "avg_word_length": 5.5,
+    "avg_sentence_length": 10,
+    "unique_words": 18,
+    "lexical_diversity": 0.9
+  },
+  "sentiment": {
+    "sentiment": "positive",
+    "score": 0.15,
+    "positive_words": 3,
+    "negative_words": 0,
+    "confidence": 0.15
+  },
+  "keywords": [
+    {
+      "word": "example",
+      "count": 5,
+      "score": 1.0
+    }
+  ],
+  "entities": {
+    "proper_nouns": ["Python", "Flask"],
+    "emails": ["user@example.com"],
+    "urls": ["https://example.com"],
+    "hashtags": ["#nlp"],
+    "mentions": ["@user"]
+  },
+  "word_frequency": [
+    {
+      "word": "example",
+      "count": 5
+    }
+  ]
+}
+```
+
+**Example using curl**:
+```bash
+curl -X POST http://localhost:5000/api/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"text": "This is amazing! I love Natural Language Processing."}'
+```
+
+**Example using Python**:
 ```python
-from nlp_program import NLPProcessor
+import requests
 
-# Initialize processor
-processor = NLPProcessor()
+response = requests.post(
+    'http://localhost:5000/api/analyze',
+    json={'text': 'This is amazing! I love Natural Language Processing.'}
+)
 
-# Analyze text
-text = "This is a great example of NLP!"
-results = processor.analyze_text(text)
-
-# Get specific analysis
-sentiment = processor.sentiment_analysis(text)
-print(f"Sentiment: {sentiment['sentiment']}")
-
-# Extract keywords
-keywords = processor.extract_keywords(text)
-print(f"Keywords: {keywords}")
+results = response.json()
+print(f"Sentiment: {results['sentiment']['sentiment']}")
 ```
+
+### Health Check
+
+**Endpoint**: `GET /api/health`
+
+**Response**:
+```json
+{
+  "status": "healthy",
+  "service": "NLP Analysis API"
+}
+```
+
+## Project Structure
+
+```
+NLP/
+├── app.py                 # Main Flask web application
+├── nlp_program.py         # Standalone CLI NLP processor
+├── templates/
+│   └── index.html        # Frontend UI with embedded CSS/JS
+├── requirements.txt       # Python dependencies
+├── vercel.json           # Vercel deployment configuration
+├── .vercelignore         # Files to exclude from deployment
+└── README.md             # This file
+```
+
+## Technology Stack
+
+- **Backend**: Flask 3.0+ (Python 3.7+)
+- **Frontend**: HTML5, CSS3, Vanilla JavaScript
+- **Deployment**: Vercel (Serverless Functions)
+- **NLP**: Custom implementation using Python standard library
+- **CORS**: Flask-CORS for cross-origin requests
+- **Production Server**: Gunicorn
 
 ## Features in Detail
 
 ### Text Statistics
-- Character count
-- Word count
-- Sentence count
-- Average word length
+- Character and word counting
+- Sentence and paragraph analysis
+- Average word and sentence length
 - Unique word count
+- Lexical diversity calculation (vocabulary richness)
 
 ### Sentiment Analysis
-Uses a lexicon-based approach to determine if text is:
-- Positive (score > 0.05)
-- Negative (score < -0.05)
-- Neutral (score between -0.05 and 0.05)
+- Enhanced lexicon-based sentiment detection
+- Confidence scoring based on sentiment word density
+- Positive/negative word counting
+- Support for neutral sentiment
+- Visual sentiment indicators
 
-### Entity Extraction
-- **Proper Nouns**: Capitalized words (names, places, etc.)
-- **Emails**: Valid email addresses
-- **URLs**: Web links
+### Entity Recognition
+- Email address extraction with regex validation
+- URL detection (http/https)
+- Hashtag identification (#tag)
+- Mention extraction (@username)
+- Proper noun detection (capitalized words)
 
 ### Keyword Extraction
-Removes common stop words and identifies the most frequent meaningful terms.
+- Advanced stop word filtering
+- Frequency-based ranking
+- TF (Term Frequency) scoring
+- Configurable top-N results
 
-## Example Output
+### Word Frequency Visualization
+- Interactive bar charts
+- Top 15 most common words
+- Animated transitions
+- Proportional scaling
 
+## Environment Variables
+
+- `PORT`: Server port (default: 5000)
+- `FLASK_ENV`: Environment mode (development/production)
+- `MAX_CONTENT_LENGTH`: Maximum request size (default: 16MB)
+
+## Limits
+
+- Maximum text length: 50,000 characters
+- Maximum request size: 16MB
+- Response timeout: 10 minutes (Vercel serverless limit)
+
+## Browser Support
+
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
+- Mobile browsers (iOS Safari, Chrome Mobile)
+
+## Development
+
+### Running Tests
+
+```bash
+# Install dev dependencies (if added in future)
+pip install -r requirements-dev.txt
+
+# Run tests
+python -m pytest
 ```
-============================================================
-NLP TEXT ANALYSIS
-============================================================
 
-📊 TEXT STATISTICS:
-  Character Count: 234
-  Word Count: 45
-  Sentence Count: 3
-  Avg Word Length: 5.2
-  Unique Words: 32
+### Local Development Tips
 
-😊 SENTIMENT ANALYSIS:
-  Sentiment: POSITIVE
-  Score: 0.044
-  Positive words: 3
-  Negative words: 1
-
-🔑 KEYWORDS:
-  language, processing, natural, computers, technology
-
-🏷️ ENTITIES:
-  Proper Nouns: Natural, Language, Processing
-  Emails: demo@example.com
-
-📈 TOP WORDS (excluding stop words):
-  language: 3
-  processing: 2
-  natural: 2
-  computers: 1
-  technology: 1
-============================================================
+1. Enable debug mode:
+```bash
+export FLASK_ENV=development
+python app.py
 ```
 
-## Extending the Program
+2. Watch for file changes (Flask auto-reloads in debug mode)
 
-The program is designed to be easily extended. You can:
-- Add more sentiment words to the lexicons
-- Improve entity recognition with regex patterns
-- Add custom stop words
-- Implement additional analysis features
+3. Test API endpoints:
+```bash
+# Health check
+curl http://localhost:5000/api/health
 
-## License
+# Analyze text
+curl -X POST http://localhost:5000/api/analyze \
+  -H "Content-Type: application/json" \
+  -d '{"text": "Test text here"}'
+```
 
-MIT License - Feel free to use and modify as needed.
+## Troubleshooting
+
+### Port Already in Use
+```bash
+# Find and kill process using port 5000
+lsof -ti:5000 | xargs kill -9
+
+# Or use a different port
+PORT=8000 python app.py
+```
+
+### Vercel Deployment Issues
+- Ensure `vercel.json` is in the root directory
+- Check that `requirements.txt` includes all dependencies
+- Verify Python version compatibility (3.7+)
+- Check Vercel deployment logs for errors
+
+### CORS Errors
+The app includes Flask-CORS for cross-origin requests. If you still encounter CORS issues:
+- Verify flask-cors is installed
+- Check browser console for specific CORS errors
+- Ensure API endpoints return proper CORS headers
 
 ## Contributing
 
-Contributions are welcome! Feel free to submit issues or pull requests.
+Contributions are welcome! Please feel free to submit a Pull Request.
+
+### How to Contribute
+1. Fork the repository
+2. Create a feature branch (`git checkout -b feature/AmazingFeature`)
+3. Commit your changes (`git commit -m 'Add some AmazingFeature'`)
+4. Push to the branch (`git push origin feature/AmazingFeature`)
+5. Open a Pull Request
+
+## Roadmap
+
+- [ ] Add support for multiple languages
+- [ ] Integrate advanced NLP libraries (spaCy, transformers)
+- [ ] Add text summarization
+- [ ] Implement named entity recognition (NER)
+- [ ] Add export functionality (PDF, JSON, CSV)
+- [ ] User authentication and saved analyses
+- [ ] Rate limiting and API key management
+- [ ] Batch processing support
+
+## License
+
+MIT License - Feel free to use this project for any purpose.
+
+## Author
+
+Built with ❤️ using Flask and modern web technologies
+
+## Acknowledgments
+
+- Flask framework and community
+- Vercel for serverless deployment
+- Python standard library contributors
+
+## Support
+
+For issues or questions:
+- Open an issue on GitHub
+- Check existing issues for solutions
+- Review the API documentation above
+
+---
+
+**Made with Python 🐍 | Powered by Flask 🌶️ | Deployed on Vercel ▲**
