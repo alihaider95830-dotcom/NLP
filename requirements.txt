@@ -1,0 +1,10 @@
+# NLP Program Requirements
+# Basic Python 3.7+ required
+# No external dependencies needed for core functionality
+# The program uses only Python standard library
+
+# Optional: For advanced features, you can add:
+# nltk>=3.8
+# spacy>=3.5
+# transformers>=4.30
+# torch>=2.0
