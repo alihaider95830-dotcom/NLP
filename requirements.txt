@@ -1,9 +1,9 @@
-# NLP Program Requirements
-# Basic Python 3.7+ required
-# No external dependencies needed for core functionality
-# The program uses only Python standard library
+# Flask Web Application Requirements
+Flask>=3.0.0
+flask-cors>=4.0.0
+gunicorn>=21.2.0
 
-# Optional: For advanced features, you can add:
+# Optional: For advanced NLP features (not required for basic functionality)
 # nltk>=3.8
 # spacy>=3.5
 # transformers>=4.30
