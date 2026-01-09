@@ -1,9 +1,0 @@
-# NLP Program Requirements
-# Flask for web API
-flask>=3.0.0
-
-# Optional: For advanced NLP features, you can add:
-# nltk>=3.8
-# spacy>=3.5
-# transformers>=4.30
-# torch>=2.0
